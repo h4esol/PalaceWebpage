@@ -1,0 +1,169 @@
+/* =========================================================
+   palace-movie.css — 영상(#movie) 페이지 전용 스타일
+   적용 위치: assets/palace-movie.css
+   로드 순서: jQuery Mobile CSS → palace.css → palace-movie.css
+   (palace.css의 :root 변수를 그대로 사용합니다)
+   ========================================================= */
+
+#movie {
+  --movie-radius: 14px;
+  --movie-edge: rgba(255, 255, 255, .14);
+  --movie-surface: #111;
+}
+
+/* ---------- 다이얼로그 배경: 다른 페이지와 같은 남색 그라데이션 ----------
+   jQuery Mobile 다이얼로그는 기본 배경이 밝은 회색이라
+   #id 선택자로 우선순위를 높여 덮어씁니다. */
+#movie.ui-page,
+#movie.ui-dialog {
+  min-height: 100vh;
+  background-color: var(--bg-0);
+  background-image: radial-gradient(ellipse at 50% 0%, #1d2b5a 0%, #0d1530 45%, var(--bg-0) 100%);
+  background-attachment: fixed;
+  color: var(--text);
+}
+
+/* ---------- 다이얼로그 틀: 화면 가득 채우기 ---------- */
+#movie .ui-dialog-contain {
+  box-sizing: border-box;
+  width: 100%;          /* jQM 기본 92.5% 때문에 오른쪽이 비던 문제 */
+  max-width: none;
+  margin: 0;
+  top: 0;               /* jQM 기본 top:-15px 제거 */
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* ---------- 헤더: 뒤로가기(왼쪽) · 제목 · 닫기(오른쪽) ---------- */
+#movie .ui-header {
+  background: rgba(6, 10, 24, .92);
+  border-color: rgba(255, 255, 255, .08);
+}
+#movie .ui-header .ui-title {
+  margin: 0 3.2em;
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+}
+#movie .ui-header .ui-btn-left,
+#movie .ui-header .ui-btn-right { margin-top: .55em; }
+#movie .ui-header .ui-btn:after {
+  background-color: rgba(255, 255, 255, .3);
+  transition: background-color .2s ease;
+}
+#movie .ui-header .ui-btn:hover:after,
+#movie .ui-header .ui-btn:focus:after {
+  background-color: rgba(240, 180, 65, .85);
+}
+
+/* ---------- 본문 폭: 모바일은 가득, 큰 화면은 중앙 정렬 ---------- */
+#movie .ui-content {
+  box-sizing: border-box;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1em 1em 1.6em;
+  background: transparent;
+  color: var(--text);
+}
+
+/* ---------- 페이지 제목 (선택: <h2 class="movie-heading">) ---------- */
+#movie .ui-content h2.movie-heading {
+  margin: .5em 0 .7em;
+  color: var(--gold);
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-align: center;
+  text-shadow: none;
+}
+
+/* ---------- 안내 띠 (선택: <p class="movie-intro">) ---------- */
+#movie .ui-content .movie-intro {
+  margin: 0 0 1.1em;
+  padding: .85em 1em;
+  background: rgba(255, 255, 255, .13);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  color: #fff;
+  font-size: .95rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+/* ---------- 섹션 라벨: 골드 소제목 (기존 .media-title 대체) ---------- */
+#movie .ui-content h3.media-title,
+#movie .ui-content .movie-label {
+  margin: 1.3em 0 .55em;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--gold);
+  font-size: .92rem;
+  font-weight: 800;
+  letter-spacing: .02em;
+  text-shadow: none;
+}
+
+/* ---------- 유튜브 플레이어: 16:9 다크 프레임 ---------- */
+#movie .video-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin: 0 0 1em;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 75% 55%, rgba(120, 30, 150, .22), transparent 55%),
+    var(--movie-surface);
+  border: 1px solid var(--movie-edge);
+  border-radius: var(--movie-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+}
+/* 플레이어가 뜨기 전(또는 로딩 중) 보이는 안내 문구 — iframe이 위에 덮임 */
+#movie .video-wrap:before {
+  content: "영상을 불러오는 중…";
+  position: absolute;
+  top: 0; right: 0; bottom: 0; left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: .9rem;
+}
+#movie .video-wrap iframe {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  border-radius: var(--movie-radius);
+}
+
+/* ---------- 로컬 MP4 플레이어 ----------
+   고정 16:9 비율을 쓰면 영상 비율이 다를 때 좌우에 검은 띠가 생기므로,
+   영상 본래 비율을 따르도록 height:auto 로 둡니다. */
+#movie video {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 180px;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #000;
+  border: 1px solid var(--movie-edge);
+  border-radius: var(--movie-radius);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+
+/* ---------- 하단 이동 버튼 ---------- */
+#movie .ui-controlgroup { margin-top: 1.6em !important; }
+
+/* ---------- 작은 화면 ---------- */
+@media (max-width: 480px) {
+  #movie .ui-content { padding: .8em .8em 1.4em; }
+  #movie .ui-content h2.movie-heading { font-size: 1.3rem; }
+  #movie .video-wrap,
+  #movie video { border-radius: 10px; }
+}

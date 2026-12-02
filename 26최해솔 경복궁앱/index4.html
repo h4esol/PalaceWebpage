@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경복궁 문화유산 탐방 - STEP 03</title>
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <link rel="stylesheet" href="palace.css">
+  <link rel="stylesheet" href="palace-movie.css">
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+
+  <!-- 홈 화면 -->
+  <div data-role="page" id="home">
+    <div data-role="header">
+      <h1>경복궁 탐방</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <div class="hero">
+        <h2>조선의 법궁, 경복궁</h2>
+        <p>1395년 창건된 조선 왕조의 으뜸 궁궐을 함께 둘러봅니다.</p>
+      </div>
+
+      <ul data-role="listview" data-inset="true">
+        <li data-role="list-divider">메뉴</li>
+        <li><a href="#intro" data-transition="slide">경복궁 소개</a></li>
+        <li><a href="#movie" data-rel="dialog" data-transition="slide">경복궁 영상</a></li>
+        <li><a href="#music1" data-transition="slide">경복궁 음악</a></li>
+        <li><a href="#gallery" data-transition="slide">경복궁 사진 갤러리</a></li>
+      </ul>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 03</h4>
+    </div>
+  </div>
+
+  <!-- 소개 화면 -->
+  <div data-role="page" id="intro">
+    <div data-role="header">
+      <a href="#home" data-icon="home" data-iconpos="notext" data-direction="reverse">홈</a>
+      <h1>경복궁 소개</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <div data-role="collapsible-set" data-inset="true">
+
+        <div data-role="collapsible" data-collapsed="false">
+          <h3>역사</h3>
+          <p>경복궁은 1395년(태조 4년) 조선의 법궁으로 창건되었습니다. 임진왜란 때 불타 약 270년간 폐허로 남았다가, 1867년 흥선대원군 주도로 중건되었습니다. 이후 일제강점기에 많은 전각이 훼손되었으며, 현재까지 복원 사업이 이어지고 있습니다.</p>
+        </div>
+
+        <div data-role="collapsible">
+          <h3>건축물</h3>
+          <p><strong>광화문</strong>: 경복궁의 정문입니다.</p>
+          <p><strong>근정전</strong>: 즉위식과 조회 등 국가 공식 행사가 열린 정전입니다.</p>
+          <p><strong>경회루</strong>: 연못 위에 세운 누각으로, 연회와 외국 사신 접대에 쓰였습니다.</p>
+          <p><strong>향원정</strong>: 향원지 가운데 자리한 정자입니다.</p>
+        </div>
+
+        <div data-role="collapsible">
+          <h3>관람 예절</h3>
+          <p>문화유산을 만지거나 기대지 않습니다. 지정된 관람 동선을 따르고, 통제 구역에는 들어가지 않습니다. 다른 관람객을 배려해 조용히 관람하며, 쓰레기는 되가져갑니다.</p>
+        </div>
+
+      </div>
+
+      <a href="#home" class="ui-btn ui-corner-all ui-icon-home ui-btn-icon-left" data-direction="reverse">홈으로</a>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 03</h4>
+    </div>
+  </div>
+
+  <!-- 영상 화면 (홈에서 data-rel="dialog"로 열림) -->
+  <div data-role="page" id="movie">
+    <div data-role="header">
+      <h1>경복궁 영상</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <h3 class="media-title">유튜브 영상</h3>
+      <div class="video-wrap">
+        <!-- TODO: YOUTUBE_VIDEO_ID를 사용할 경복궁 영상의 ID로 바꾸세요. enablejsapi=1은 pause 제어에 필요합니다. -->
+        <iframe data-youtube="true"
+                src="https://youtu.be/yZeNfaIK7Nw?si=vAnmG8QkMpEhx1EQ"
+                title="경복궁 유튜브 영상"
+                allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+      </div>
+
+      <h3 class="media-title">경복궁 탐방 영상 (MP4)</h3>
+      <video controls preload="metadata" playsinline>
+        <source src="assets\[4K Drone] GyeongBokGung Palace.mp4" type="video/mp4">
+        브라우저가 video 태그를 지원하지 않습니다.
+      </video>
+
+      <div data-role="controlgroup" data-type="horizontal" style="margin-top:1em">
+        <a href="#home" class="ui-btn ui-icon-home ui-btn-icon-left" data-direction="reverse" data-transition="slide">홈</a>
+        <a href="#music1" class="ui-btn ui-icon-arrow-r ui-btn-icon-right" data-transition="slide">다음: 음악 1</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 음악 1 -->
+  <div data-role="page" id="music1">
+    <div data-role="header">
+      <a href="#home" data-icon="home" data-iconpos="notext" data-direction="reverse">홈</a>
+      <h1>경복궁 음악 1</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <h3 class="media-title">안예은(AHNYEEUN) - 메롱해치 (HAECHI)</h3>
+      <audio controls preload="none">
+        <source src="assets\HAECHI.mp3" type="audio/mpeg">
+        브라우저가 audio 태그를 지원하지 않습니다.
+      </audio>
+
+      <div data-role="controlgroup" data-type="horizontal" style="margin-top:1em">
+        <a href="#movie" class="ui-btn ui-icon-arrow-l ui-btn-icon-left" data-rel="dialog" data-direction="reverse" data-transition="slide">이전: 영상</a>
+        <a href="#music2" class="ui-btn ui-icon-arrow-r ui-btn-icon-right" data-transition="slide">다음: 음악 2</a>
+      </div>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 03</h4>
+    </div>
+  </div>
+
+  <!-- 음악 2 -->
+  <div data-role="page" id="music2">
+    <div data-role="header">
+      <a href="#home" data-icon="home" data-iconpos="notext" data-direction="reverse">홈</a>
+      <h1>경복궁 음악 2</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <h3 class="media-title">궁중 선율 2</h3>
+      <audio controls preload="none">
+        <source src="assets\palace-melody-2.mp3" type="audio/mpeg">
+        브라우저가 audio 태그를 지원하지 않습니다.
+      </audio>
+
+      <div data-role="controlgroup" data-type="horizontal" style="margin-top:1em">
+        <a href="#music1" class="ui-btn ui-icon-arrow-l ui-btn-icon-left" data-direction="reverse" data-transition="slide">이전: 음악 1</a>
+        <a href="#gallery" class="ui-btn ui-icon-arrow-r ui-btn-icon-right" data-transition="slide">다음: 갤러리</a>
+      </div>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 03</h4>
+    </div>
+  </div>
+
+  <!-- 사진 갤러리 -->
+  <div data-role="page" id="gallery">
+    <div data-role="header">
+      <a href="#home" data-icon="home" data-iconpos="notext" data-direction="reverse">홈</a>
+      <h1>사진 갤러리</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <p>사진을 누르면 크게 볼 수 있습니다.</p>
+
+      <!-- 클릭 이벤트는 #galleryGrid .gallery-item 에 위임 처리 -->
+      <ul class="gallery-grid" id="galleryGrid">
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-01.jpg" data-title="경복궁 사진 01"><img src="../assets/scene-01.jpg" alt="경복궁 사진 01" loading="lazy"><figcaption>01・광화문</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-02.jpg" data-title="경복궁 사진 02"><img src="../assets/scene-02.jpg" alt="경복궁 사진 02" loading="lazy"><figcaption>02・근정전</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-03.jpg" data-title="경복궁 사진 03"><img src="../assets/scene-03.jpg" alt="경복궁 사진 03" loading="lazy"><figcaption>03・경희루</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-04.jpg" data-title="경복궁 사진 04"><img src="../assets/scene-04.jpg" alt="경복궁 사진 04" loading="lazy"><figcaption>04・향원정</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-05.jpg" data-title="경복궁 사진 05"><img src="../assets/scene-05.jpg" alt="경복궁 사진 05" loading="lazy"><figcaption>05・홍례문</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-06.jpg" data-title="경복궁 사진 06"><img src="../assets/scene-06.jpg" alt="경복궁 사진 06" loading="lazy"><figcaption>06・궁궐 담장</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-07.jpg" data-title="경복궁 사진 07"><img src="../assets/scene-07.jpg" alt="경복궁 사진 07" loading="lazy"><figcaption>07・영제교</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-08.jpg" data-title="경복궁 사진 08"><img src="../assets/scene-08.jpg" alt="경복궁 사진 08" loading="lazy"><figcaption>08・자경전</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-09.jpg" data-title="경복궁 사진 09"><img src="../assets/scene-09.jpg" alt="경복궁 사진 09" loading="lazy"><figcaption>09・교태전</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-10.jpg" data-title="경복궁 사진 10"><img src="../assets/scene-10.jpg" alt="경복궁 사진 10" loading="lazy"><figcaption>10・수정전</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-11.jpg" data-title="경복궁 사진 11"><img src="../assets/scene-11.jpg" alt="경복궁 사진 11" loading="lazy"><figcaption>11・건청궁</figcaption></figure></li>
+        <li><figure class="gallery-item" role="button" tabindex="0" data-src="../assets/scene-12.jpg" data-title="경복궁 사진 12"><img src="../assets/scene-12.jpg" alt="경복궁 사진 12" loading="lazy"><figcaption>12・집옥재</figcaption></figure></li>
+      </ul>
+
+      <div data-role="controlgroup" data-type="horizontal" style="margin-top:1em">
+        <a href="#music2" class="ui-btn ui-icon-arrow-l ui-btn-icon-left" data-direction="reverse" data-transition="slide">이전: 음악 2</a>
+        <a href="#home" class="ui-btn ui-icon-home ui-btn-icon-right" data-direction="reverse" data-transition="slide">홈</a>
+      </div>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 03</h4>
+    </div>
+
+    <!-- 원본 이미지 + 이름을 보여주는 팝업 -->
+    <div data-role="popup" id="photoPopup" data-theme="b" data-overlay-theme="b"
+         data-corners="true" data-position-to="window">
+      <a href="#" data-rel="back"
+         class="ui-btn ui-corner-all ui-shadow ui-btn-a ui-icon-delete ui-btn-icon-notext ui-btn-right">닫기</a>
+      <img id="popupImg" src="" alt="">
+      <p id="popupTitle"></p>
+    </div>
+  </div>
+
+  <script>
+    // 페이지 안의 모든 미디어를 일시정지
+    function pauseMedia($page) {
+      // 로컬 video / audio
+      $page.find('video, audio').each(function () {
+        this.pause();
+      });
+      // 유튜브 iframe (enablejsapi=1 필요)
+      $page.find('iframe[data-youtube]').each(function () {
+        if (this.contentWindow) {
+          this.contentWindow.postMessage(
+            JSON.stringify({ event: 'command', func: 'pauseVideo', args: [] }), '*');
+        }
+      });
+    }
+
+    // 페이지가 숨겨지기 직전(전환 시작 시점)에 해당 페이지의 미디어 정지
+    $(document).on('pagebeforehide', function (e) {
+      pauseMedia($(e.target));
+      // 갤러리를 떠날 때 열려 있는 팝업도 닫기
+      if ($(e.target).is('#gallery')) {
+        $('#photoPopup').popup('close');
+      }
+    });
+
+    // ===== 사진 갤러리: 이벤트 위임 =====
+    (function () {
+      var $popup = $('#photoPopup');
+      var $img   = $('#popupImg');
+      var $title = $('#popupTitle');
+
+      function openPopup() {
+        $popup.popup('open', { positionTo: 'window', transition: 'fade' });
+      }
+
+      function openPhoto($item) {
+        var src   = $item.data('src');
+        var name  = $item.data('title');
+        var alt   = $item.find('img').attr('alt') || name;
+
+        $title.text(name);
+
+        // 같은 사진을 다시 열면 load 이벤트가 없으므로 바로 열기
+        if ($img.attr('src') === src && $img[0].complete) {
+          $img.attr('alt', alt);
+          openPopup();
+          return;
+        }
+        // 이미지 로드(또는 실패) 후 팝업을 열어야 크기 계산이 정확함
+        $img.off('load.gallery error.gallery')
+            .one('load.gallery error.gallery', openPopup)
+            .attr({ src: src, alt: alt });
+      }
+
+      // 갤러리 항목 클릭 (document에 위임)
+      $(document).on('click', '#galleryGrid .gallery-item', function (e) {
+        e.preventDefault();
+        openPhoto($(this));
+      });
+
+      // 키보드 접근성: Enter / Space
+      $(document).on('keydown', '#galleryGrid .gallery-item', function (e) {
+        if (e.which === 13 || e.which === 32) {
+          e.preventDefault();
+          openPhoto($(this));
+        }
+      });
+
+      // 팝업의 큰 이미지를 누르면 닫기 (닫기 버튼, 바깥 영역 클릭, Esc도 동작)
+      $(document).on('click', '#photoPopup #popupImg', function () {
+        $popup.popup('close');
+      });
+
+      // 화면 크기에 맞춰 큰 이미지 최대 크기 제한
+      $(document).on('popupbeforeposition', '#photoPopup', function () {
+        $img.css({
+          'max-width':  $(window).width()  * 0.92 - 28,
+          'max-height': $(window).height() * 0.75
+        });
+      });
+    })();
+
+    // 한 미디어를 재생하면 같은 화면의 다른 로컬 미디어는 정지
+    document.addEventListener('play', function (e) {
+      $(e.target).closest('[data-role="page"], .ui-page')
+        .find('video, audio').not(e.target).each(function () {
+          this.pause();
+        });
+    }, true);
+  </script>
+
+</body>
+</html>

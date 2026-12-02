@@ -1,0 +1,316 @@
+/* =========================================================
+   palace.css — 경복궁 문화유산 탐방 앱 (jQuery Mobile 1.4.5 테마)
+   콘셉트: 짙은 남색 배경 + 골드 포인트 + 흰색 카드형 목록
+   적용 위치: assets/palace.css (jQuery Mobile CSS 다음에 로드)
+   ========================================================= */
+
+:root {
+  --bg-0: #070c1c;
+  --bg-1: #0e1633;
+  --panel: #141c3f;
+  --panel-2: #1b2551;
+  --line: #2b3768;
+  --gold: #f0b441;
+  --gold-deep: #c8962e;
+  --text: #e9ecf8;
+  --muted: #a9b3d1;
+  --card-light: #f6f6f6;
+  --ink: #1d1d1d;
+  --font: "Pretendard", "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+}
+
+/* ---------- 기본 ---------- */
+html, body { background: var(--bg-0); }
+
+body, .ui-page, .ui-title, .ui-btn, .ui-listview, .ui-collapsible-content,
+.ui-popup, .ui-footer, .ui-header {
+  font-family: var(--font);
+}
+
+.ui-page.ui-page-theme-a {
+  background: radial-gradient(ellipse at 50% 0%, #1d2b5a 0%, #0d1530 45%, var(--bg-0) 100%) fixed;
+  color: var(--text);
+  text-shadow: none;
+}
+
+.ui-page-theme-a .ui-content { padding: 1em; }
+
+.ui-page-theme-a .ui-content h2,
+.ui-page-theme-a .ui-content h3 {
+  color: var(--gold);
+  text-shadow: none;
+}
+.ui-page-theme-a .ui-content h2 { margin: .2em 0 .3em; font-size: 1.35rem; }
+.ui-page-theme-a .ui-content p  { color: var(--muted); line-height: 1.6; }
+.ui-page-theme-a .ui-content a:not(.ui-btn) { color: var(--gold); }
+
+/* ---------- 헤더 / 푸터 ---------- */
+.ui-page-theme-a .ui-header.ui-bar-inherit,
+.ui-page-theme-a .ui-footer.ui-bar-inherit {
+  background: rgba(6, 10, 24, .92);
+  border-color: rgba(255, 255, 255, .08);
+  color: #fff;
+  text-shadow: none;
+}
+.ui-header .ui-title {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: .02em;
+  text-shadow: none;
+}
+.ui-footer .ui-title {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 400;
+}
+/* 헤더 아이콘 버튼 */
+.ui-page-theme-a .ui-header .ui-btn {
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: #fff;
+  text-shadow: none;
+}
+.ui-header .ui-btn:after { background-color: rgba(255, 255, 255, .35); }
+
+/* ---------- 홈: 히어로 배너 ---------- */
+.hero {
+  position: relative;
+  min-height: 220px;
+  margin: 0 0 1.2em;
+  padding: 1.2em 1.4em;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 14px;
+  background:
+    linear-gradient(to top, rgba(7, 12, 28, .92), rgba(7, 12, 28, .15) 65%),
+    url("scene-01.jpg") center / cover no-repeat,
+    var(--bg-1);
+}
+.ui-page-theme-a .ui-content .hero h2 { margin: 0 0 .15em; font-size: 1.3rem; }
+.ui-page-theme-a .ui-content .hero p  { margin: 0; color: #fff; font-size: .85rem; }
+
+/* ---------- 목록(listview): 흰색 카드 ---------- */
+.ui-page-theme-a .ui-listview > li.ui-li-divider {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font-size: .85rem;
+  text-transform: none;
+  padding: .2em .2em .6em;
+}
+.ui-listview > li { border: 0 !important; margin: 0 0 10px !important; }
+.ui-page-theme-a .ui-listview > li > a.ui-btn {
+  background: var(--card-light);
+  color: var(--ink);
+  font-weight: 700;
+  border: 1px solid transparent;
+  border-radius: 12px !important;
+  padding-top: 1.05em;
+  padding-bottom: 1.05em;
+  text-shadow: none;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.ui-page-theme-a .ui-listview > li > a.ui-btn:hover,
+.ui-page-theme-a .ui-listview > li > a.ui-btn:focus,
+.ui-page-theme-a .ui-listview > li > a.ui-btn.ui-btn-active {
+  background: var(--panel-2);
+  color: var(--gold);
+  border-color: var(--gold);
+}
+
+/* ---------- 접이식(collapsible) 카드 ---------- */
+.ui-collapsible-set { margin: 1em 0; }
+.ui-collapsible-set > .ui-collapsible.ui-collapsible-inset {
+  margin: 0 0 12px !important;
+  border-radius: 10px;
+}
+.ui-collapsible-set > .ui-collapsible .ui-collapsible-heading-toggle.ui-btn {
+  background: var(--panel);
+  color: #fff;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  border-radius: 10px !important;
+  margin: 0;
+  text-shadow: none;
+}
+.ui-collapsible-heading-toggle.ui-btn:after {
+  background-color: transparent;
+  box-shadow: none;
+}
+.ui-collapsible-set > .ui-collapsible:not(.ui-collapsible-collapsed) > .ui-collapsible-heading > .ui-collapsible-heading-toggle {
+  background: var(--panel-2);
+  color: var(--gold);
+  border-color: var(--gold);
+  border-bottom-left-radius: 0 !important;
+  border-bottom-right-radius: 0 !important;
+}
+.ui-page-theme-a .ui-collapsible-content.ui-body-inherit {
+  background: var(--panel);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+  padding: .8em 1.1em;
+  text-shadow: none;
+}
+.ui-collapsible:not(.ui-collapsible-collapsed) > .ui-collapsible-content {
+  border-color: var(--gold);
+}
+.ui-collapsible-content p { margin: .5em 0; color: var(--text); }
+.ui-collapsible-content strong { color: var(--gold); }
+
+/* ---------- 골드 버튼 ---------- */
+.ui-page-theme-a .ui-content > .ui-btn,
+.ui-page-theme-a .ui-controlgroup .ui-btn {
+  background: linear-gradient(#ecc15d, var(--gold-deep));
+  color: #2a1d05;
+  border: 0;
+  border-radius: 8px !important;
+  font-weight: 800;
+  text-align: center;
+  text-shadow: none;
+  padding: .95em 1em;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, .35);
+}
+.ui-page-theme-a .ui-content > .ui-btn:hover,
+.ui-page-theme-a .ui-controlgroup .ui-btn:hover {
+  background: linear-gradient(#f5cf78, #d6a43a);
+}
+/* 버튼 아이콘 숨김 (텍스트만 표시) */
+.ui-content > .ui-btn:after,
+.ui-controlgroup .ui-btn:after { display: none; }
+.ui-page-theme-a .ui-content > .ui-btn.ui-btn-icon-left,
+.ui-page-theme-a .ui-content > .ui-btn.ui-btn-icon-right,
+.ui-page-theme-a .ui-controlgroup .ui-btn.ui-btn-icon-left,
+.ui-page-theme-a .ui-controlgroup .ui-btn.ui-btn-icon-right { padding: .95em 1em; }
+
+/* 가로 컨트롤그룹: 같은 폭의 버튼 두 개를 간격을 두고 배치 */
+.ui-controlgroup-horizontal { margin-bottom: 0; }
+.ui-controlgroup-horizontal .ui-controlgroup-controls {
+  display: flex !important;
+  gap: 12px;
+  width: 100%;
+}
+.ui-controlgroup-horizontal .ui-controlgroup-controls:before,
+.ui-controlgroup-horizontal .ui-controlgroup-controls:after { display: none !important; }
+.ui-controlgroup-horizontal .ui-controlgroup-controls > .ui-btn {
+  flex: 1 1 0;
+  float: none !important;
+  margin: 0 !important;
+}
+
+/* ---------- 영상 / 음악 ---------- */
+.media-title {
+  margin: 1em 0 .6em;
+  padding: .7em .9em;
+  background: rgba(255, 255, 255, .07);
+  border-left: 4px solid var(--gold);
+  color: #fff;
+  font-size: .95rem;
+}
+.ui-page-theme-a .ui-content h3.media-title { color: #ffffff; }
+
+.video-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  margin-bottom: 1em;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #000;
+}
+.video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+
+video, audio { display: block; width: 100%; color-scheme: dark; }
+video { border: 1px solid var(--line); border-radius: 12px; background: #000; }
+audio { border-radius: 999px; }
+
+/* ---------- 사진 갤러리 ---------- */
+.gallery-grid {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  max-width: 720px;
+}
+.gallery-item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .35);
+  transition: border-color .2s ease, transform .2s ease;
+}
+.gallery-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform .35s ease, filter .35s ease;
+}
+.gallery-item figcaption {
+  position: static;
+  padding: .65em .8em;
+  background: none;
+  color: #e8ecff;
+  font-size: .78rem;
+  font-weight: 700;
+  text-shadow: none;
+  transition: color .2s ease;
+}
+@media (hover: hover) {
+  .gallery-item:hover { border-color: var(--gold); }
+  .gallery-item:hover figcaption { color: var(--gold); }
+  .gallery-item:hover img { transform: scale(1.07); filter: brightness(1.08); }
+}
+.gallery-item:active img { transform: scale(1.03); }
+.gallery-item:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+@media (min-width: 700px) { .gallery-grid { gap: 16px; } }
+
+/* ---------- 갤러리 팝업 ---------- */
+.ui-popup-screen.ui-overlay-b { background: #04070f; }
+.ui-popup-screen.in { opacity: .78; }
+
+#photoPopup {
+  background: #0f1730;
+  color: #fff;
+  border: 1px solid var(--gold);
+  border-radius: 14px;
+  padding: 14px;
+  overflow: visible;
+  text-shadow: none;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .6);
+}
+#popupImg {
+  display: block;
+  margin: 0 auto;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-out;
+}
+#popupTitle {
+  margin: 0;
+  padding: .8em 0 .2em;
+  text-align: center;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* ---------- 모션 줄이기 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .gallery-item, .gallery-item img, .gallery-item figcaption,
+  .ui-listview > li > a.ui-btn { transition: none; }
+}

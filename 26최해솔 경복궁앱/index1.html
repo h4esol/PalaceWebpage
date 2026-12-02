@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>경복궁 문화유산 탐방 - STEP 01</title>
+  <link rel="stylesheet" href="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.css">
+  <script src="https://code.jquery.com/jquery-1.11.1.min.js"></script>
+  <script src="https://code.jquery.com/mobile/1.4.5/jquery.mobile-1.4.5.min.js"></script>
+</head>
+<body>
+
+  <!-- 홈 화면 -->
+  <div data-role="page" id="home">
+    <div data-role="header">
+      <h1>경복궁 탐방</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <h2>조선의 법궁, 경복궁</h2>
+      <p>1395년 창건된 조선 왕조의 으뜸 궁궐을 함께 둘러봅니다.</p>
+
+      <ul data-role="listview" data-inset="true">
+        <li data-role="list-divider">메뉴</li>
+        <li><a href="#intro" data-transition="slide">경복궁 소개</a></li>
+      </ul>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 01</h4>
+    </div>
+  </div>
+
+  <!-- 소개 화면 -->
+  <div data-role="page" id="intro">
+    <div data-role="header">
+      <a href="#home" data-icon="home" data-iconpos="notext" data-direction="reverse">홈</a>
+      <h1>경복궁 소개</h1>
+    </div>
+
+    <div role="main" class="ui-content">
+      <div data-role="collapsible-set" data-inset="true">
+
+        <div data-role="collapsible" data-collapsed="false">
+          <h3>역사</h3>
+          <p>경복궁은 1395년(태조 4년) 조선의 법궁으로 창건되었습니다. 임진왜란 때 불타 약 270년간 폐허로 남았다가, 1867년 흥선대원군 주도로 중건되었습니다. 이후 일제강점기에 많은 전각이 훼손되었으며, 현재까지 복원 사업이 이어지고 있습니다.</p>
+        </div>
+
+        <div data-role="collapsible">
+          <h3>건축물</h3>
+          <p><strong>광화문</strong>: 경복궁의 정문입니다.</p>
+          <p><strong>근정전</strong>: 즉위식과 조회 등 국가 공식 행사가 열린 정전입니다.</p>
+          <p><strong>경회루</strong>: 연못 위에 세운 누각으로, 연회와 외국 사신 접대에 쓰였습니다.</p>
+          <p><strong>향원정</strong>: 향원지 가운데 자리한 정자입니다.</p>
+        </div>
+
+        <div data-role="collapsible">
+          <h3>관람 예절</h3>
+          <p>문화유산을 만지거나 기대지 않습니다. 지정된 관람 동선을 따르고, 통제 구역에는 들어가지 않습니다. 다른 관람객을 배려해 조용히 관람하며, 쓰레기는 되가져갑니다.</p>
+        </div>
+
+      </div>
+
+      <a href="#home" class="ui-btn ui-corner-all ui-icon-home ui-btn-icon-left" data-direction="reverse">홈으로</a>
+    </div>
+
+    <div data-role="footer" data-position="fixed">
+      <h4>STEP 01</h4>
+    </div>
+  </div>
+
+</body>
+</html>
